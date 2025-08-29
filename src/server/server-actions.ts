@@ -25,3 +25,12 @@ export async function getPreference<T extends string>(key: string, allowed: read
   const value = cookie ? cookie.value.trim() : undefined;
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
+
+export async function setAuthCookie() {
+  (await cookies()).set("auth-token", "dummy-token", {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7, // 7 days
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+  });
+}
